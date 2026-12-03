@@ -1,0 +1,218 @@
+﻿query,mode,repeat,execution_time_ms,plan
+Sensör numarasına göre,İndeksler açık,1,0.542,"Limit  (cost=0.42..311.15 rows=1000 width=24) (actual time=0.013..0.478 rows=1000.00 loops=1)
+  Buffers: shared hit=19
+  ->  Index Scan Backward using ix_measurements_sensor_recorded on sensor_measurements  (cost=0.42..1533.24 rows=4933 width=24) (actual time=0.011..0.379 rows=1000.00 loops=1)
+        Index Cond: (sensor_id = 10)
+        Index Searches: 1
+        Buffers: shared hit=19
+Planning:
+  Buffers: shared hit=39
+Planning Time: 0.113 ms
+Execution Time: 0.542 ms"
+Sensör numarasına göre,İndeksler açık,2,0.178,"Limit  (cost=0.42..311.15 rows=1000 width=24) (actual time=0.008..0.151 rows=1000.00 loops=1)
+  Buffers: shared hit=19
+  ->  Index Scan Backward using ix_measurements_sensor_recorded on sensor_measurements  (cost=0.42..1533.24 rows=4933 width=24) (actual time=0.008..0.120 rows=1000.00 loops=1)
+        Index Cond: (sensor_id = 10)
+        Index Searches: 1
+        Buffers: shared hit=19
+Planning Time: 0.048 ms
+Execution Time: 0.178 ms"
+Sensör numarasına göre,İndeksler açık,3,0.167,"Limit  (cost=0.42..311.15 rows=1000 width=24) (actual time=0.006..0.143 rows=1000.00 loops=1)
+  Buffers: shared hit=19
+  ->  Index Scan Backward using ix_measurements_sensor_recorded on sensor_measurements  (cost=0.42..1533.24 rows=4933 width=24) (actual time=0.006..0.111 rows=1000.00 loops=1)
+        Index Cond: (sensor_id = 10)
+        Index Searches: 1
+        Buffers: shared hit=19
+Planning Time: 0.039 ms
+Execution Time: 0.167 ms"
+Sensör numarasına göre,İndeksler açık,4,0.166,"Limit  (cost=0.42..311.15 rows=1000 width=24) (actual time=0.006..0.143 rows=1000.00 loops=1)
+  Buffers: shared hit=19
+  ->  Index Scan Backward using ix_measurements_sensor_recorded on sensor_measurements  (cost=0.42..1533.24 rows=4933 width=24) (actual time=0.006..0.110 rows=1000.00 loops=1)
+        Index Cond: (sensor_id = 10)
+        Index Searches: 1
+        Buffers: shared hit=19
+Planning Time: 0.040 ms
+Execution Time: 0.166 ms"
+Sensör numarasına göre,İndeksler açık,5,0.168,"Limit  (cost=0.42..311.15 rows=1000 width=24) (actual time=0.006..0.142 rows=1000.00 loops=1)
+  Buffers: shared hit=19
+  ->  Index Scan Backward using ix_measurements_sensor_recorded on sensor_measurements  (cost=0.42..1533.24 rows=4933 width=24) (actual time=0.006..0.111 rows=1000.00 loops=1)
+        Index Cond: (sensor_id = 10)
+        Index Searches: 1
+        Buffers: shared hit=19
+Planning Time: 0.041 ms
+Execution Time: 0.168 ms"
+Sensör numarasına göre,İndeks taramaları kapalı,1,4.35,"Limit  (cost=2256.47..2258.97 rows=1000 width=24) (actual time=4.247..4.303 rows=1000.00 loops=1)
+  Buffers: shared hit=736
+  ->  Sort  (cost=2256.47..2268.80 rows=4933 width=24) (actual time=4.247..4.272 rows=1000.00 loops=1)
+        Sort Key: recorded_at DESC
+        Sort Method: top-N heapsort  Memory: 119kB
+        Buffers: shared hit=736
+        ->  Seq Scan on sensor_measurements  (cost=0.00..1986.00 rows=4933 width=24) (actual time=1.599..3.756 rows=5000.00 loops=1)
+              Filter: (sensor_id = 10)
+              Rows Removed by Filter: 95000
+              Buffers: shared hit=736
+Planning Time: 0.042 ms
+Execution Time: 4.350 ms"
+Sensör numarasına göre,İndeks taramaları kapalı,2,4.388,"Limit  (cost=2256.47..2258.97 rows=1000 width=24) (actual time=4.287..4.341 rows=1000.00 loops=1)
+  Buffers: shared hit=736
+  ->  Sort  (cost=2256.47..2268.80 rows=4933 width=24) (actual time=4.287..4.309 rows=1000.00 loops=1)
+        Sort Key: recorded_at DESC
+        Sort Method: top-N heapsort  Memory: 119kB
+        Buffers: shared hit=736
+        ->  Seq Scan on sensor_measurements  (cost=0.00..1986.00 rows=4933 width=24) (actual time=1.617..3.802 rows=5000.00 loops=1)
+              Filter: (sensor_id = 10)
+              Rows Removed by Filter: 95000
+              Buffers: shared hit=736
+Planning Time: 0.040 ms
+Execution Time: 4.388 ms"
+Sensör numarasına göre,İndeks taramaları kapalı,3,4.158,"Limit  (cost=2256.47..2258.97 rows=1000 width=24) (actual time=4.078..4.132 rows=1000.00 loops=1)
+  Buffers: shared hit=736
+  ->  Sort  (cost=2256.47..2268.80 rows=4933 width=24) (actual time=4.077..4.100 rows=1000.00 loops=1)
+        Sort Key: recorded_at DESC
+        Sort Method: top-N heapsort  Memory: 119kB
+        Buffers: shared hit=736
+        ->  Seq Scan on sensor_measurements  (cost=0.00..1986.00 rows=4933 width=24) (actual time=1.517..3.599 rows=5000.00 loops=1)
+              Filter: (sensor_id = 10)
+              Rows Removed by Filter: 95000
+              Buffers: shared hit=736
+Planning Time: 0.054 ms
+Execution Time: 4.158 ms"
+Sensör numarasına göre,İndeks taramaları kapalı,4,4.155,"Limit  (cost=2256.47..2258.97 rows=1000 width=24) (actual time=4.045..4.101 rows=1000.00 loops=1)
+  Buffers: shared hit=736
+  ->  Sort  (cost=2256.47..2268.80 rows=4933 width=24) (actual time=4.045..4.067 rows=1000.00 loops=1)
+        Sort Key: recorded_at DESC
+        Sort Method: top-N heapsort  Memory: 119kB
+        Buffers: shared hit=736
+        ->  Seq Scan on sensor_measurements  (cost=0.00..1986.00 rows=4933 width=24) (actual time=1.507..3.602 rows=5000.00 loops=1)
+              Filter: (sensor_id = 10)
+              Rows Removed by Filter: 95000
+              Buffers: shared hit=736
+Planning Time: 0.044 ms
+Execution Time: 4.155 ms"
+Sensör numarasına göre,İndeks taramaları kapalı,5,4.153,"Limit  (cost=2256.47..2258.97 rows=1000 width=24) (actual time=4.070..4.127 rows=1000.00 loops=1)
+  Buffers: shared hit=736
+  ->  Sort  (cost=2256.47..2268.80 rows=4933 width=24) (actual time=4.070..4.093 rows=1000.00 loops=1)
+        Sort Key: recorded_at DESC
+        Sort Method: top-N heapsort  Memory: 119kB
+        Buffers: shared hit=736
+        ->  Seq Scan on sensor_measurements  (cost=0.00..1986.00 rows=4933 width=24) (actual time=1.475..3.585 rows=5000.00 loops=1)
+              Filter: (sensor_id = 10)
+              Rows Removed by Filter: 95000
+              Buffers: shared hit=736
+Planning Time: 0.052 ms
+Execution Time: 4.153 ms"
+Tarihe göre,İndeksler açık,1,0.279,"Limit  (cost=0.30..51.25 rows=1000 width=24) (actual time=0.008..0.253 rows=1000.00 loops=1)
+  Buffers: shared hit=1002
+  ->  Index Scan Backward using ix_sensor_measurements_recorded_at on sensor_measurements  (cost=0.30..5095.96 rows=100000 width=24) (actual time=0.008..0.220 rows=1000.00 loops=1)
+        Index Cond: (recorded_at >= (now() - '7 days'::interval))
+        Index Searches: 1
+        Buffers: shared hit=1002
+Planning:
+  Buffers: shared hit=6
+Planning Time: 0.073 ms
+Execution Time: 0.279 ms"
+Tarihe göre,İndeksler açık,2,0.27,"Limit  (cost=0.30..51.25 rows=1000 width=24) (actual time=0.007..0.248 rows=1000.00 loops=1)
+  Buffers: shared hit=1002
+  ->  Index Scan Backward using ix_sensor_measurements_recorded_at on sensor_measurements  (cost=0.30..5095.96 rows=100000 width=24) (actual time=0.007..0.211 rows=1000.00 loops=1)
+        Index Cond: (recorded_at >= (now() - '7 days'::interval))
+        Index Searches: 1
+        Buffers: shared hit=1002
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.054 ms
+Execution Time: 0.270 ms"
+Tarihe göre,İndeksler açık,3,0.326,"Limit  (cost=0.30..51.25 rows=1000 width=24) (actual time=0.008..0.299 rows=1000.00 loops=1)
+  Buffers: shared hit=1002
+  ->  Index Scan Backward using ix_sensor_measurements_recorded_at on sensor_measurements  (cost=0.30..5095.96 rows=100000 width=24) (actual time=0.007..0.255 rows=1000.00 loops=1)
+        Index Cond: (recorded_at >= (now() - '7 days'::interval))
+        Index Searches: 1
+        Buffers: shared hit=1002
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.053 ms
+Execution Time: 0.326 ms"
+Tarihe göre,İndeksler açık,4,0.267,"Limit  (cost=0.30..51.25 rows=1000 width=24) (actual time=0.006..0.243 rows=1000.00 loops=1)
+  Buffers: shared hit=1002
+  ->  Index Scan Backward using ix_sensor_measurements_recorded_at on sensor_measurements  (cost=0.30..5095.96 rows=100000 width=24) (actual time=0.005..0.208 rows=1000.00 loops=1)
+        Index Cond: (recorded_at >= (now() - '7 days'::interval))
+        Index Searches: 1
+        Buffers: shared hit=1002
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.044 ms
+Execution Time: 0.267 ms"
+Tarihe göre,İndeksler açık,5,0.614,"Limit  (cost=0.30..51.25 rows=1000 width=24) (actual time=0.019..0.557 rows=1000.00 loops=1)
+  Buffers: shared hit=1002
+  ->  Index Scan Backward using ix_sensor_measurements_recorded_at on sensor_measurements  (cost=0.30..5095.96 rows=100000 width=24) (actual time=0.018..0.482 rows=1000.00 loops=1)
+        Index Cond: (recorded_at >= (now() - '7 days'::interval))
+        Index Searches: 1
+        Buffers: shared hit=1002
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.145 ms
+Execution Time: 0.614 ms"
+Tarihe göre,İndeks taramaları kapalı,1,23.723,"Limit  (cost=7968.89..7971.39 rows=1000 width=24) (actual time=23.640..23.695 rows=1000.00 loops=1)
+  Buffers: shared hit=736
+  ->  Sort  (cost=7968.89..8218.89 rows=100000 width=24) (actual time=23.640..23.660 rows=1000.00 loops=1)
+        Sort Key: recorded_at DESC
+        Sort Method: top-N heapsort  Memory: 119kB
+        Buffers: shared hit=736
+        ->  Seq Scan on sensor_measurements  (cost=0.00..2486.00 rows=100000 width=24) (actual time=0.005..16.342 rows=100000.00 loops=1)
+              Filter: (recorded_at >= (now() - '7 days'::interval))
+              Buffers: shared hit=736
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.045 ms
+Execution Time: 23.723 ms"
+Tarihe göre,İndeks taramaları kapalı,2,23.852,"Limit  (cost=7968.89..7971.39 rows=1000 width=24) (actual time=23.731..23.786 rows=1000.00 loops=1)
+  Buffers: shared hit=736
+  ->  Sort  (cost=7968.89..8218.89 rows=100000 width=24) (actual time=23.730..23.753 rows=1000.00 loops=1)
+        Sort Key: recorded_at DESC
+        Sort Method: top-N heapsort  Memory: 119kB
+        Buffers: shared hit=736
+        ->  Seq Scan on sensor_measurements  (cost=0.00..2486.00 rows=100000 width=24) (actual time=0.006..16.330 rows=100000.00 loops=1)
+              Filter: (recorded_at >= (now() - '7 days'::interval))
+              Buffers: shared hit=736
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.103 ms
+Execution Time: 23.852 ms"
+Tarihe göre,İndeks taramaları kapalı,3,23.861,"Limit  (cost=7968.89..7971.39 rows=1000 width=24) (actual time=23.774..23.829 rows=1000.00 loops=1)
+  Buffers: shared hit=736
+  ->  Sort  (cost=7968.89..8218.89 rows=100000 width=24) (actual time=23.772..23.794 rows=1000.00 loops=1)
+        Sort Key: recorded_at DESC
+        Sort Method: top-N heapsort  Memory: 119kB
+        Buffers: shared hit=736
+        ->  Seq Scan on sensor_measurements  (cost=0.00..2486.00 rows=100000 width=24) (actual time=0.009..16.397 rows=100000.00 loops=1)
+              Filter: (recorded_at >= (now() - '7 days'::interval))
+              Buffers: shared hit=736
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.117 ms
+Execution Time: 23.861 ms"
+Tarihe göre,İndeks taramaları kapalı,4,24.027,"Limit  (cost=7968.89..7971.39 rows=1000 width=24) (actual time=23.903..23.959 rows=1000.00 loops=1)
+  Buffers: shared hit=736
+  ->  Sort  (cost=7968.89..8218.89 rows=100000 width=24) (actual time=23.901..23.923 rows=1000.00 loops=1)
+        Sort Key: recorded_at DESC
+        Sort Method: top-N heapsort  Memory: 119kB
+        Buffers: shared hit=736
+        ->  Seq Scan on sensor_measurements  (cost=0.00..2486.00 rows=100000 width=24) (actual time=0.006..16.512 rows=100000.00 loops=1)
+              Filter: (recorded_at >= (now() - '7 days'::interval))
+              Buffers: shared hit=736
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.109 ms
+Execution Time: 24.027 ms"
+Tarihe göre,İndeks taramaları kapalı,5,29.62,"Limit  (cost=7968.89..7971.39 rows=1000 width=24) (actual time=29.515..29.582 rows=1000.00 loops=1)
+  Buffers: shared hit=736
+  ->  Sort  (cost=7968.89..8218.89 rows=100000 width=24) (actual time=29.513..29.540 rows=1000.00 loops=1)
+        Sort Key: recorded_at DESC
+        Sort Method: top-N heapsort  Memory: 119kB
+        Buffers: shared hit=736
+        ->  Seq Scan on sensor_measurements  (cost=0.00..2486.00 rows=100000 width=24) (actual time=0.008..20.289 rows=100000.00 loops=1)
+              Filter: (recorded_at >= (now() - '7 days'::interval))
+              Buffers: shared hit=736
+Planning:
+  Buffers: shared hit=3
+Planning Time: 0.110 ms
+Execution Time: 29.620 ms"

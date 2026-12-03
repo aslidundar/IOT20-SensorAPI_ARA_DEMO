@@ -1,0 +1,31 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.pyc
+
+# Environment and secrets
+.env.*
+!.env.example
+
+# Python cache and virtual environments
+venv/
+env/
+*.py[cod]
+
+# Test and coverage
+.coverage
+htmlcov/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Generated Locust HTML report
+results/locust_test_report.html
